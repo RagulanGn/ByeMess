@@ -42,11 +42,18 @@ ${listing}
 Remember: respond with only the raw JSON object, and each node.id must be the exact path string shown above.`;
 }
 
+// Mirrors the 200-file hard cap in walk(): a scan can never yield more than 200
+// files, so there can never be more than 200 meaningful nodes or moves. Ollama
+// compiles these bounds into its decoding grammar, which stops a weak model from
+// looping on the same array entry forever (gemma3:1b emitted one edge 10x).
+const MAX_ITEMS = 200;
+
 export const RESULT_SCHEMA = {
   type: "object",
   properties: {
     nodes: {
       type: "array",
+      maxItems: MAX_ITEMS,
       items: {
         type: "object",
         properties: {
@@ -61,6 +68,7 @@ export const RESULT_SCHEMA = {
     },
     edges: {
       type: "array",
+      maxItems: MAX_ITEMS,
       items: {
         type: "object",
         properties: {
@@ -74,6 +82,7 @@ export const RESULT_SCHEMA = {
     },
     moves: {
       type: "array",
+      maxItems: MAX_ITEMS,
       items: {
         type: "object",
         properties: {
