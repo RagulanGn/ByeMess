@@ -1,10 +1,14 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { AnalysisResult, ScannedFile } from '@/lib/types';
 import { DEMO, DEMO_ROOT } from '@/lib/demo';
 import GraphView, { clusterOrder, colorForCluster } from '@/components/GraphView';
-import SidePanel from '@/components/SidePanel';
+import SidePanel, {
+  formatDuration,
+  type LogEntry,
+  type LogLevel,
+} from '@/components/SidePanel';
 
 type Status = 'idle' | 'scanning' | 'analyzing' | 'results' | 'error';
 
@@ -28,25 +32,52 @@ export default function Page() {
   const [error, setError] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [elapsed, setElapsed] = useState(0);
+  const [logs, setLogs] = useState<LogEntry[]>([]);
+  const [focusLog, setFocusLog] = useState(0);
+  const logSeq = useRef(0);
 
   const busy = status === 'scanning' || status === 'analyzing';
+
+  const log = useCallback<
+    (level: LogLevel, message: string, detail?: string, durationMs?: number) => void
+  >((level, message, detail, durationMs) => {
+    setLogs((prev) => [
+      ...prev,
+      { id: (logSeq.current += 1), at: Date.now(), level, message, detail, durationMs },
+    ]);
+  }, []);
 
   // Prefill the root from the host, but an unreachable route is not an error —
   // the field just stays empty and the demo still works.
   useEffect(() => {
     let live = true;
+    log(
+      'info',
+      'Demo dataset loaded',
+      `${DEMO.nodes.length} nodes · ${DEMO.edges.length} edges · ${DEMO.moves.length} moves`
+    );
+    const t0 = Date.now();
     fetch('/api/home')
       .then((res) => (res.ok ? res.json() : null))
       .then((body) => {
-        if (!live || !body) return;
-        const home = body.home ?? body.path ?? body.root;
-        if (typeof home === 'string' && home) setRoot(home);
+        if (!live) return;
+        const home = body?.home ?? body?.path ?? body?.root;
+        if (typeof home === 'string' && home) {
+          setRoot(home);
+          log('ok', 'GET /api/home', home, Date.now() - t0);
+        } else {
+          log('warn', 'GET /api/home returned no path', 'Enter a root manually.');
+        }
       })
-      .catch(() => {});
+      .catch(() => {
+        if (live) {
+          log('warn', 'GET /api/home unreachable', 'Enter a root manually.');
+        }
+      });
     return () => {
       live = false;
     };
-  }, []);
+  }, [log]);
 
   // Analysis is slow enough (30s+) that a static label reads as a hang.
   useEffect(() => {
@@ -73,6 +104,11 @@ export default function Page() {
     setSelectedId(null);
     setError(null);
     setStatus('results');
+    log(
+      'info',
+      'Demo dataset loaded',
+      `${DEMO.nodes.length} nodes · ${DEMO.edges.length} edges · ${DEMO.moves.length} moves · no network calls`
+    );
   }
 
   async function runScan() {
@@ -80,14 +116,21 @@ export default function Page() {
     if (!target) {
       setError('Enter an absolute path to scan.');
       setStatus('error');
+      log('error', 'Scan rejected', 'No root path entered.');
       return;
     }
 
     setError(null);
     setSelectedId(null);
+    setFocusLog((n) => n + 1);
+
+    // Timed from the start of whichever request is in flight, so a failure can
+    // still report how long it burned before giving up.
+    let stepStart = Date.now();
 
     try {
       setStatus('scanning');
+      log('info', 'POST /api/scan', `rootPath ${target}`);
       const scan = await postJson<{ files?: ScannedFile[]; error?: string }>(
         '/api/scan',
         { rootPath: target }
@@ -95,8 +138,20 @@ export default function Page() {
       if (scan.error) throw new Error(scan.error);
       if (!Array.isArray(scan.files)) throw new Error('/api/scan returned no file list.');
       if (scan.files.length === 0) throw new Error(`No readable files under ${target}.`);
+      log(
+        'ok',
+        'Scan complete',
+        `${scan.files.length} files · ${scan.files.filter((f) => f.snippet).length} with readable snippets`,
+        Date.now() - stepStart
+      );
 
       setStatus('analyzing');
+      stepStart = Date.now();
+      log(
+        'info',
+        'POST /api/analyze',
+        `${scan.files.length} files sent to the LLM provider · this is the slow step`
+      );
       const analysis = await postJson<Partial<AnalysisResult> & { error?: string }>(
         '/api/analyze',
         { files: scan.files }
@@ -106,18 +161,38 @@ export default function Page() {
         throw new Error('/api/analyze returned no nodes.');
       }
 
-      setResult({
+      const next: AnalysisResult = {
         nodes: analysis.nodes,
         edges: Array.isArray(analysis.edges) ? analysis.edges : [],
         moves: Array.isArray(analysis.moves) ? analysis.moves : [],
-      });
+      };
+      log(
+        'ok',
+        'Analysis complete',
+        `${next.nodes.length} nodes · ${next.edges.length} edges · ${next.moves.length} moves`,
+        Date.now() - stepStart
+      );
+
+      setResult(next);
       setOrigin(target);
       setResultRoot(target);
       setStatus('results');
     } catch (err) {
       // The previous result stays on the plate — an error never blanks the view.
-      setError(err instanceof Error ? err.message : String(err));
+      const message = err instanceof Error ? err.message : String(err);
+      const spent = Date.now() - stepStart;
+      setError(message);
       setStatus('error');
+      log('error', 'Run failed', message, spent);
+      if (/abort|timeout/i.test(message)) {
+        log(
+          'info',
+          'The provider gave up before finishing',
+          `It ran for ${formatDuration(spent)}. A local CPU-only model generates the ` +
+            'result JSON a token at a time, so the wait grows with the file count. ' +
+            'Scan a smaller directory or point LLM_PROVIDER at a faster model.'
+        );
+      }
     }
   }
 
@@ -233,6 +308,18 @@ export default function Page() {
             moves={result.moves}
             root={resultRoot}
             accent={selected ? colorForCluster(selected.cluster, order) : null}
+            logs={logs}
+            onLog={log}
+            onClearLog={() => setLogs([])}
+            pending={
+              status === 'scanning'
+                ? 'Walking the directory tree'
+                : status === 'analyzing'
+                  ? 'Waiting on the LLM provider'
+                  : null
+            }
+            pendingSeconds={elapsed}
+            focusLog={focusLog}
           />
         </section>
       </main>
