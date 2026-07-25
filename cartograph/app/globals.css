@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Cartograph — a surveyor's plate rendered on a dark ground.
+   Amber (the P3 phosphor) is the only accent and belongs to the interface.
+   The cool categorical scale belongs to the data and appears only inside the
+   plate and its legend.
+--------------------------------------------------------------------------- */
+
+@theme {
+  --color-plate: #0a0b0d;
+  --color-panel: #101216;
+  --color-raise: #16191f;
+  --color-rule: #1e222a;
+  --color-rule-2: #2b313b;
+  --color-ink: #e8eaed;
+  --color-ink-2: #8a9099;
+  --color-ink-3: #565d67;
+  --color-amber: #ffb000;
+  --color-alarm: #ff6b5e;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-plate);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-amber);
+  color: #12100a;
+}
+
+:focus-visible {
+  outline: 1px solid var(--color-amber);
+  outline-offset: 2px;
+}
+
+/* Thin, flush scrollbars — the panels are dense enough already. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-rule-2) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--color-rule-2);
+}
+
+/* Ruled tick edges for the graph plate. Hard stops only — these are hairlines
+   drawn with a repeating fill, not a color blend. */
+.tick-x {
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--color-rule-2) 0 1px,
+    transparent 1px 8px
+  );
+}
+.tick-y {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--color-rule-2) 0 1px,
+    transparent 1px 8px
+  );
+}
+
+/* --- React Flow, restyled to match the plate ---------------------------- */
+
+.react-flow__attribution {
+  display: none;
+}
+
+.react-flow__edge-path {
+  stroke: #313842;
+  stroke-width: 1;
+}
+.react-flow__edge.selected .react-flow__edge-path,
+.react-flow__edge:hover .react-flow__edge-path {
+  stroke: var(--color-amber);
+}
+
+/* Edge labels are styled in GraphView via labelStyle/labelBgStyle — React Flow
+   writes those inline on the SVG, so rules here would never win. */
+
+.react-flow__node {
+  font-family: var(--font-mono);
+  cursor: pointer;
+}
+
+.react-flow__handle {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.react-flow__controls {
+  box-shadow: none;
+  border: 1px solid var(--color-rule);
+  background: var(--color-panel);
+}
+.react-flow__controls-button {
+  background: var(--color-panel);
+  border: none;
+  border-bottom: 1px solid var(--color-rule);
+  width: 26px;
+  height: 26px;
+}
+.react-flow__controls-button:last-child {
+  border-bottom: none;
+}
+.react-flow__controls-button:hover {
+  background: var(--color-raise);
+}
+.react-flow__controls-button svg {
+  fill: var(--color-ink-2);
+  max-width: 11px;
+  max-height: 11px;
+}
+.react-flow__controls-button:hover svg {
+  fill: var(--color-amber);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
