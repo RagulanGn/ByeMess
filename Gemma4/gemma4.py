@@ -1,7 +1,11 @@
 import json
+import os
 import ollama
 
-MODELE = "gemma4:e2b"  # adapte au nom exact de ton modèle installé (ex: "gemma3:4b", "gemma2:9b", ...)
+# adapte au nom exact de ton modèle installé (ex: "gemma3:4b", "gemma2:9b", ...)
+# Surchargeable par GEMMA_MODEL : gemma4:e2b pèse 7,2 Go et ne tient pas sur
+# toutes les machines, alors que le contrat de classement reste le même.
+MODELE = os.environ.get("GEMMA_MODEL") or "gemma4:e2b"
 
 
 def construire_prompt(fichier_info: dict, dossiers: list[str]) -> str:

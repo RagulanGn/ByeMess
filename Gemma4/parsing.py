@@ -222,14 +222,24 @@ def parcourir_dossier(dossier, recursif=True):
         fichiers = [p for p in dossier.iterdir() if p.is_file()]
 
     for f in sorted(fichiers):
-        
+
         data = parse_fichier(f)
         resultats.append(data)
         dossier_choisi = choisir_dossier(data, DOSSIERS_DISPONIBLE)
-        path_foler = os.path.join(os.path.abspath(data["fichier"]), dossier_choisi)
-        deplacer_fichier(path_foler, data["fichier"])
+
+        # Un modèle local répond parfois à côté de la liste ("UNNKNOW", "FKVACPE").
+        # Sans ce garde-fou on créerait un dossier portant ce nom-là.
+        if dossier_choisi not in DOSSIERS_DISPONIBLE:
+            print(f"⚠️ Dossier hors liste '{dossier_choisi}', repli sur UNKNOW.")
+            dossier_choisi = "UNKNOW"
+
+        dossier_cible = dossier / dossier_choisi
+        # Un fichier déjà rangé au bon endroit : shutil.move() échouerait sur
+        # une destination identique à la source.
+        if Path(data["fichier"]).parent.resolve() != dossier_cible.resolve():
+            deplacer_fichier(data["fichier"], str(dossier_cible))
         print(json.dumps({"dossier": dossier_choisi}, ensure_ascii=False, indent=2))
-            
+
     return resultats
 
 
