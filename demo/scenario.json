@@ -1,0 +1,356 @@
+{
+  "_comment": "SINGLE SOURCE OF TRUTH for the demo. scripts/make-corpus.mjs reads this file to generate demo/Téléchargement/, and lib/classifier.ts reads it to produce the sorting decisions, so the corpus and the decisions cannot drift apart. No inference happens anywhere: every 'reason' and 'summary' is hand-written. Input file names are deliberately left as-is (a real downloads folder is multilingual and messy) — only what the app produces is in English.",
+  "folders": [
+    { "path": "01_Invoices", "label": "Invoices" },
+    { "path": "02_Clients/Renault", "label": "Renault" },
+    { "path": "02_Clients/Airbus", "label": "Airbus" },
+    { "path": "03_Screenshots", "label": "Screenshots" },
+    { "path": "04_Installers", "label": "Installers" },
+    { "path": "05_Media", "label": "Media" },
+    { "path": "06_Admin", "label": "Admin" },
+    { "path": "_SECURITY", "label": "Security" },
+    { "path": "_FOR_REVIEW", "label": "To review" }
+  ],
+  "files": [
+    {
+      "file": "roadmap-renault-v3.docx",
+      "dest": "02_Clients/Renault",
+      "reason": "Roadmap document tied to the Renault account. Most recent version (v3).",
+      "summary": "Renault product roadmap: Q3–Q4 2026 milestones, scope of the three delivery batches and technical dependencies.",
+      "tags": ["renault", "roadmap", "2026", "delivery"],
+      "thinkMs": 900
+    },
+    {
+      "file": "Renault_Notes_Réunion_2026-06-18.md",
+      "dest": "02_Clients/Renault",
+      "reason": "Meeting notes referencing Renault and the roadmap. Filed with the client.",
+      "summary": "Notes from the 18 June meeting with Renault: batch 1 signed off, batch 2 scope arbitrated, budget to be reconfirmed.",
+      "tags": ["renault", "meeting", "roadmap", "budget"],
+      "thinkMs": 620
+    },
+    {
+      "file": "RENAULT presentation FINAL FINAL.pptx",
+      "dest": "02_Clients/Renault",
+      "reason": "Renault client deck. The file name says nothing useful — the match comes from the content.",
+      "summary": "Renault presentation deck: context, three-batch roadmap, project team and delivery schedule.",
+      "tags": ["renault", "presentation", "roadmap"],
+      "thinkMs": 1100
+    },
+    {
+      "file": "renault_budget_prévisionnel.xlsx",
+      "dest": "02_Clients/Renault",
+      "reason": "Budget spreadsheet tied to the Renault account.",
+      "summary": "Renault forecast budget: cost per batch, effort in person-days, estimated margin for FY2026.",
+      "tags": ["renault", "budget", "2026"],
+      "thinkMs": 740
+    },
+    {
+      "file": "Capture d'écran 2026-06-18 à 09.14.02.png",
+      "dest": "02_Clients/Renault",
+      "reason": "Photo of an annotated whiteboard from the 18 June Renault meeting — filed with the client, not with generic screenshots.",
+      "summary": "Whiteboard photo: diagram of the three Renault delivery batches and their dependencies.",
+      "tags": ["renault", "meeting", "roadmap", "screenshot"],
+      "thinkMs": 1350
+    },
+    {
+      "file": "airbus-cahier-des-charges.pdf",
+      "dest": "02_Clients/Airbus",
+      "reason": "Requirements document tied to the Airbus account.",
+      "summary": "Airbus requirements: functional scope, security constraints and acceptance criteria.",
+      "tags": ["airbus", "requirements", "security"],
+      "thinkMs": 980
+    },
+    {
+      "file": "AIRBUS_kickoff_notes.md",
+      "dest": "02_Clients/Airbus",
+      "reason": "Kickoff notes for the Airbus project.",
+      "summary": "Airbus kickoff notes: stakeholders, milestones, environment access constraints.",
+      "tags": ["airbus", "meeting", "kickoff"],
+      "thinkMs": 560
+    },
+    {
+      "file": "facture-ovh-juillet.pdf",
+      "dest": "01_Invoices",
+      "reason": "Supplier invoice from OVH.",
+      "summary": "OVH invoice for July 2026: hosting and domain names.",
+      "tags": ["invoice", "ovh", "infrastructure"],
+      "thinkMs": 480
+    },
+    {
+      "file": "FACT_2026_0142.pdf",
+      "dest": "01_Invoices",
+      "reason": "Identified as an invoice from its content — the file name gives no clue who issued it.",
+      "summary": "Invoice 2026-0142 from a design contractor, €2,400 excl. VAT.",
+      "tags": ["invoice", "contractor", "2026"],
+      "thinkMs": 660
+    },
+    {
+      "file": "facture_figma_annuel.pdf",
+      "dest": "01_Invoices",
+      "reason": "Software subscription invoice from Figma.",
+      "summary": "Figma invoice: annual team subscription, 3 seats.",
+      "tags": ["invoice", "figma", "subscription"],
+      "thinkMs": 430
+    },
+    {
+      "file": "Invoice-AWS-June2026.pdf",
+      "dest": "01_Invoices",
+      "reason": "Supplier invoice from AWS — filed with the other invoices.",
+      "summary": "AWS invoice for June 2026: compute, storage and egress.",
+      "tags": ["invoice", "aws", "infrastructure"],
+      "thinkMs": 520
+    },
+    {
+      "file": "Capture d'écran 2026-07-12 à 14.32.11.png",
+      "dest": "03_Screenshots",
+      "reason": "Screenshot with no identifiable business context.",
+      "summary": "Screenshot taken 12 July, 2:32 pm.",
+      "tags": ["screenshot"],
+      "thinkMs": 300
+    },
+    {
+      "file": "Capture d'écran 2026-07-12 à 14.35.48.png",
+      "dest": "03_Screenshots",
+      "reason": "Screenshot with no identifiable business context.",
+      "summary": "Screenshot taken 12 July, 2:35 pm.",
+      "tags": ["screenshot"],
+      "thinkMs": 280
+    },
+    {
+      "file": "Capture d'écran 2026-07-19 à 22.03.55.png",
+      "dest": "03_Screenshots",
+      "reason": "Screenshot with no identifiable business context.",
+      "summary": "Screenshot taken 19 July, 10:03 pm.",
+      "tags": ["screenshot"],
+      "thinkMs": 290
+    },
+    {
+      "file": "Screenshot 2026-07-21 at 10.11.09.png",
+      "dest": "03_Screenshots",
+      "reason": "Screenshot named in English — same destination as the French-named ones.",
+      "summary": "Screenshot taken 21 July, 10:11 am.",
+      "tags": ["screenshot"],
+      "thinkMs": 310
+    },
+    {
+      "file": "Figma-arm64.dmg",
+      "dest": "04_Installers",
+      "reason": "Disk image installer.",
+      "summary": "Figma installer for Apple Silicon Macs.",
+      "tags": ["installer", "figma"],
+      "thinkMs": 240
+    },
+    {
+      "file": "zoom.pkg",
+      "dest": "04_Installers",
+      "reason": "macOS installer package.",
+      "summary": "Zoom installer.",
+      "tags": ["installer", "zoom"],
+      "thinkMs": 220
+    },
+    {
+      "file": "Docker.dmg",
+      "dest": "04_Installers",
+      "reason": "Disk image installer.",
+      "summary": "Docker Desktop installer.",
+      "tags": ["installer", "docker"],
+      "thinkMs": 230
+    },
+    {
+      "file": "IMG_4821.HEIC",
+      "dest": "05_Media",
+      "reason": "Camera photo with no business context.",
+      "summary": "Photo taken 3 July 2026.",
+      "tags": ["photo", "media"],
+      "thinkMs": 350
+    },
+    {
+      "file": "enregistrement vocal 3.m4a",
+      "dest": "05_Media",
+      "reason": "Audio recording. Not transcribed at this stage.",
+      "summary": "Voice memo, 4 min 12 s, not transcribed.",
+      "tags": ["audio", "media", "to transcribe"],
+      "thinkMs": 420
+    },
+    {
+      "file": "demo-produit-v2.mp4",
+      "dest": "05_Media",
+      "reason": "Product demo video file.",
+      "summary": "Screen recording of a product demo, version 2.",
+      "tags": ["video", "media", "demo"],
+      "thinkMs": 400
+    },
+    {
+      "file": "contrat-NDA-signé.pdf",
+      "dest": "06_Admin",
+      "reason": "Signed contract — an administrative record worth keeping. Flagged as confidential: it should not be sitting in a downloads folder.",
+      "summary": "Signed non-disclosure agreement, valid for 3 years.",
+      "tags": ["contract", "nda", "confidential", "admin"],
+      "risk": "sensitive",
+      "thinkMs": 870
+    },
+    {
+      "file": "kbis-silex.pdf",
+      "dest": "06_Admin",
+      "reason": "Company legal record.",
+      "summary": "Company registration extract (Kbis).",
+      "tags": ["admin", "legal", "registration"],
+      "thinkMs": 390
+    },
+    {
+      "file": "attestation-urssaf.pdf",
+      "dest": "06_Admin",
+      "reason": "Administrative certificate.",
+      "summary": "Social security compliance certificate, valid 6 months.",
+      "tags": ["admin", "certificate", "compliance"],
+      "thinkMs": 360
+    },
+    {
+      "file": "mots de passe.txt",
+      "dest": "_SECURITY",
+      "reason": "Contains what look like plaintext credentials. Isolated in _SECURITY and deliberately EXCLUDED from the searchable index.",
+      "summary": "Flagged as containing plaintext credentials. Contents not indexed.",
+      "tags": ["risk", "credentials"],
+      "risk": "security",
+      "indexable": false,
+      "thinkMs": 1250
+    },
+    {
+      "file": "credentials_prod.env",
+      "dest": "_SECURITY",
+      "reason": "Production environment variables with plaintext API keys. Isolated and excluded from the index.",
+      "summary": "Production environment file, flagged. Contents not indexed.",
+      "tags": ["risk", "credentials", "production"],
+      "risk": "security",
+      "indexable": false,
+      "thinkMs": 1180
+    },
+    {
+      "file": "id_rsa_backup",
+      "dest": "_SECURITY",
+      "reason": "Looks like an SSH private key backed up outside ~/.ssh. Isolated and excluded from the index.",
+      "summary": "Private key flagged outside its expected location. Contents not indexed.",
+      "tags": ["risk", "private key", "ssh"],
+      "risk": "security",
+      "indexable": false,
+      "thinkMs": 1310
+    },
+    {
+      "file": "export-clients-emails.csv",
+      "dest": "_SECURITY",
+      "reason": "Export of personal data (names, emails, phone numbers). Treated as personal data: isolated and excluded from the index.",
+      "summary": "Export of 1,284 client contacts. Personal data — access should be restricted.",
+      "tags": ["risk", "gdpr", "personal data"],
+      "risk": "security",
+      "indexable": false,
+      "thinkMs": 1420
+    },
+    {
+      "file": "roadmap-renault-v2.docx",
+      "dest": "_FOR_REVIEW",
+      "reason": "Earlier version of roadmap-renault-v3.docx. Moved for review — never deleted.",
+      "summary": "Renault roadmap, version 2 — superseded by v3.",
+      "tags": ["renault", "roadmap", "outdated version"],
+      "risk": "duplicate",
+      "thinkMs": 1050
+    },
+    {
+      "file": "document (1).pdf",
+      "dest": "_FOR_REVIEW",
+      "reason": "Identical content to document (2).pdf. Duplicate moved for review, not deleted.",
+      "summary": "Duplicate of an unidentified document.",
+      "tags": ["duplicate"],
+      "risk": "duplicate",
+      "thinkMs": 700
+    },
+    {
+      "file": "document (2).pdf",
+      "dest": "_FOR_REVIEW",
+      "reason": "Identical content to document (1).pdf. Duplicate moved for review, not deleted.",
+      "summary": "Duplicate of an unidentified document.",
+      "tags": ["duplicate"],
+      "risk": "duplicate",
+      "thinkMs": 690
+    },
+    {
+      "file": "Capture d'écran 2026-07-12 à 14.32.11 (1).png",
+      "dest": "_FOR_REVIEW",
+      "reason": "Copy of a screenshot already present. Moved for review.",
+      "summary": "Duplicate screenshot.",
+      "tags": ["duplicate", "screenshot"],
+      "risk": "duplicate",
+      "thinkMs": 340
+    },
+    {
+      "file": "Sans titre 3.docx",
+      "dest": "_FOR_REVIEW",
+      "reason": "Near-empty document, no title and no usable content. Left for a human to decide.",
+      "summary": "Empty document.",
+      "tags": ["unsorted"],
+      "risk": "junk",
+      "thinkMs": 410
+    },
+    {
+      "file": "Untitled.md",
+      "dest": "_FOR_REVIEW",
+      "reason": "Two-line note that cannot be attached to anything. Left for a human to decide.",
+      "summary": "Unfinished two-line note.",
+      "tags": ["unsorted"],
+      "risk": "junk",
+      "thinkMs": 380
+    },
+    {
+      "file": "télécharger.pdf",
+      "dest": "_FOR_REVIEW",
+      "reason": "Browser-generated file name, content not identifiable. Left for a human to decide.",
+      "summary": "Document with an auto-generated name.",
+      "tags": ["unsorted"],
+      "risk": "junk",
+      "thinkMs": 450
+    },
+    {
+      "file": "archive.zip",
+      "dest": "_FOR_REVIEW",
+      "reason": "Unopened archive, contents unknown. Left for a human to decide.",
+      "summary": "Compressed archive, not inspected.",
+      "tags": ["unsorted", "archive"],
+      "risk": "junk",
+      "thinkMs": 520
+    }
+  ],
+  "heroQuestions": [
+    {
+      "match": ["renault", "roadmap"],
+      "answer": "5 documents orbit the Renault roadmap. The reference document is roadmap-renault-v3.docx (Q3–Q4 2026 milestones, three delivery batches). The 18 June meeting notes sign off batch 1 and arbitrate batch 2, and the whiteboard photo from that same day diagrams the dependencies. The forecast budget prices all three batches. Careful: v2 was moved to _FOR_REVIEW as an outdated version — don't mistake it for v3.",
+      "files": [
+        "roadmap-renault-v3.docx",
+        "Renault_Notes_Réunion_2026-06-18.md",
+        "Capture d'écran 2026-06-18 à 09.14.02.png",
+        "renault_budget_prévisionnel.xlsx",
+        "RENAULT presentation FINAL FINAL.pptx",
+        "roadmap-renault-v2.docx"
+      ]
+    },
+    {
+      "match": ["risk", "security", "credential", "gdpr", "leak", "password"],
+      "answer": "4 files were isolated in _SECURITY and deliberately kept out of the searchable index: plaintext credentials (mots de passe.txt), production API keys (credentials_prod.env), an SSH private key outside its expected location (id_rsa_backup), and an export of 1,284 client contacts covered by GDPR (export-clients-emails.csv). None were deleted. Also worth flagging: a signed NDA was sitting in the downloads folder.",
+      "files": [
+        "mots de passe.txt",
+        "credentials_prod.env",
+        "id_rsa_backup",
+        "export-clients-emails.csv",
+        "contrat-NDA-signé.pdf"
+      ]
+    },
+    {
+      "match": ["invoice", "spend", "cost", "supplier", "subscription", "billing"],
+      "answer": "4 invoices were grouped into 01_Invoices: OVH (hosting, July), AWS (compute and storage, June), Figma (annual subscription, 3 seats) and invoice 2026-0142 from a design contractor for €2,400 excl. VAT. That last one was only identifiable from its content — its file name says nothing.",
+      "files": [
+        "facture-ovh-juillet.pdf",
+        "Invoice-AWS-June2026.pdf",
+        "facture_figma_annuel.pdf",
+        "FACT_2026_0142.pdf"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# SYNTHETIC - demo file, no real credentials
+
+boite mail    demo@example.com / CHANGEME-exemple-1
+crm           demo@example.com / CHANGEME-exemple-2
+wifi bureau   CHANGEME-exemple-3

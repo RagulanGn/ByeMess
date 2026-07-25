@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #ededed;
+  --color-shell: #ffffff;
+  --color-card: #fafafa;
+  --color-card-2: #f4f4f4;
+  --color-line: #e8e8e8;
+  --color-line-strong: #d8d8d8;
+
+  --color-ink: #141414;
+  --color-ink-mid: #6b6b6b;
+  --color-ink-soft: #9a9a9a;
+  --color-ink-faint: #c2c2c2;
+
+  --color-leaf: #eaf6dc;
+  --color-leaf-ink: #4a7a22;
+  --color-amber: #f5a623;
+  --color-flag: #c2412d;
+  --color-flag-bg: #fdecea;
+
+  /* Palette de regroupement du graphe — sourde, pour rester lisible en projection. */
+  --color-g-facture: #7c9cbf;
+  --color-g-renault: #c9835f;
+  --color-g-airbus: #8ba884;
+  --color-g-capture: #ab9dc2;
+  --color-g-install: #a5a5a5;
+  --color-g-media: #cdae6d;
+  --color-g-admin: #8fa0b8;
+  --color-g-review: #c4c4c4;
+
+  --radius-shell: 26px;
+  --radius-card: 18px;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.tidy-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #d4d4d4 transparent;
+}
+.tidy-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.tidy-scroll::-webkit-scrollbar-thumb {
+  background: #d4d4d4;
+  border-radius: 999px;
+}

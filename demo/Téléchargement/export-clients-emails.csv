@@ -1,0 +1,26 @@
+nom,prenom,email,telephone,societe
+Martin,Camille,camille.martin@example.com,+33600000000,Company 1
+Bernard,Alex,alex.bernard@example.com,+33600000001,Company 2
+Dubois,Sacha,sacha.dubois@example.com,+33600000002,Company 3
+Robert,Charlie,charlie.robert@example.com,+33600000003,Company 4
+Petit,Noa,noa.petit@example.com,+33600000004,Company 5
+Durand,Lou,lou.durand@example.com,+33600000005,Company 6
+Leroy,Eden,eden.leroy@example.com,+33600000006,Company 7
+Moreau,Maël,maël.moreau@example.com,+33600000007,Company 8
+Martin,Camille,camille.martin@example.com,+33600000008,Company 9
+Bernard,Alex,alex.bernard@example.com,+33600000009,Company 10
+Dubois,Sacha,sacha.dubois@example.com,+33600000010,Company 11
+Robert,Charlie,charlie.robert@example.com,+33600000011,Company 12
+Petit,Noa,noa.petit@example.com,+33600000012,Company 13
+Durand,Lou,lou.durand@example.com,+33600000013,Company 14
+Leroy,Eden,eden.leroy@example.com,+33600000014,Company 15
+Moreau,Maël,maël.moreau@example.com,+33600000015,Company 16
+Martin,Camille,camille.martin@example.com,+33600000016,Company 17
+Bernard,Alex,alex.bernard@example.com,+33600000017,Company 18
+Dubois,Sacha,sacha.dubois@example.com,+33600000018,Company 19
+Robert,Charlie,charlie.robert@example.com,+33600000019,Company 20
+Petit,Noa,noa.petit@example.com,+33600000020,Company 21
+Durand,Lou,lou.durand@example.com,+33600000021,Company 22
+Leroy,Eden,eden.leroy@example.com,+33600000022,Company 23
+Moreau,Maël,maël.moreau@example.com,+33600000023,Company 24
+# SYNTHETIC - 24 demo rows (the scenario claims 1284)
