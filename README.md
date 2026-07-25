@@ -1,6 +1,6 @@
-# Cartograph
+# Clean Memory
 
-Cartograph points an LLM at a messy directory, draws the result as a map, and offers to
+Clean Memory points an LLM at a messy directory, draws the result as a map, and offers to
 tidy it up.
 
 It scans a directory tree, sends the file listing (with short text snippets) to a language
