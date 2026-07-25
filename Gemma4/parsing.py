@@ -16,6 +16,12 @@ from pathlib import Path
 from pypdf import PdfReader
 from openpyxl import load_workbook
 import pandas as pd
+from docx import Document as DocxDocument
+
+from .gemma4 import choisir_dossier
+from .move import deplacer_fichier
+
+DOSSIERS_DISPONIBLE = ["VACANCE", "ADMINISTRATIF", "WORK", "UNKNOW", "FRIENDS"]
 
 def parse_txt(path):
     """Parse un fichier texte : retourne nb de lignes + aperçu."""
@@ -135,7 +141,34 @@ def parse_ods(path):
         "noms_feuilles": list(feuilles_brutes.keys()),
         "feuilles": feuilles,
     }
-    
+
+def parse_docx(path, nb_caracteres_apercu=500):
+    """
+    Parse un fichier Word moderne (.docx uniquement — pas le vieux .doc binaire).
+ 
+    Retourne le nombre de paragraphes, de tableaux, et un aperçu du texte.
+ 
+    nb_caracteres_apercu : nombre de caractères à inclure dans l'aperçu
+                           (mettre None pour récupérer tout le texte).
+    """
+    document = DocxDocument(path)
+ 
+    paragraphes = [p.text for p in document.paragraphs if p.text.strip()]
+    texte_complet = "\n".join(paragraphes)
+ 
+    infos = {
+        "nb_paragraphes": len(paragraphes),
+        "nb_tableaux": len(document.tables),
+        "nb_caracteres_texte": len(texte_complet),
+    }
+ 
+    if nb_caracteres_apercu is not None:
+        infos["apercu"] = texte_complet[:nb_caracteres_apercu]
+    else:
+        infos["texte"] = texte_complet
+ 
+    return infos
+
 def parse_generic(path):
     """Fichier non reconnu : on donne juste la taille."""
     return {"taille_octets": os.path.getsize(path)}
@@ -152,6 +185,7 @@ PARSERS = {
     ".xlsx": parse_excel,
     ".xlsm": parse_excel,
     ".ods": parse_ods,
+    ".docx": parse_docx
 }
 
 
@@ -188,8 +222,14 @@ def parcourir_dossier(dossier, recursif=True):
         fichiers = [p for p in dossier.iterdir() if p.is_file()]
 
     for f in sorted(fichiers):
-        resultats.append(parse_fichier(f))
-
+        
+        data = parse_fichier(f)
+        resultats.append(data)
+        dossier_choisi = choisir_dossier(data, DOSSIERS_DISPONIBLE)
+        path_foler = os.path.join(os.path.abspath(data["fichier"]), dossier_choisi)
+        deplacer_fichier(path_foler, data["fichier"])
+        print(json.dumps({"dossier": dossier_choisi}, ensure_ascii=False, indent=2))
+            
     return resultats
 
 
@@ -211,10 +251,10 @@ def parsing():
 
     resultats = parcourir_dossier(args.dossier, recursif=not args.no_recursive)
 
-    print(f"\n{len(resultats)} fichier(s) trouvé(s) dans '{args.dossier}'\n")
-    for r in resultats:
-        print(f"- {r['fichier']} [{r['extension']}]")
-        print(f"    {r['resultat']}")
+    # print(f"\n{len(resultats)} fichier(s) trouvé(s) dans '{args.dossier}'\n")
+    # for r in resultats:
+    #     print(f"- {r['fichier']} [{r['extension']}]")
+    #     print(f"    {r['resultat']}")
 
     if args.json_output:
         with open(args.json_output, "w", encoding="utf-8") as f:
