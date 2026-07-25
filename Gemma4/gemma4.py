@@ -29,7 +29,6 @@ Réponds UNIQUEMENT avec le nom exact du dossier choisi, sans aucune explication
 def choisir_dossier(fichier_info: dict, dossiers: list[str]) -> str:
     """Interroge le modèle et retourne le dossier choisi parmi la liste, avec une vérification de cohérence."""
     prompt = construire_prompt(fichier_info, dossiers)
-    
     response = ollama.chat(model=MODELE, messages=[
         {"role": "user", "content": prompt}
     ])
